@@ -3469,7 +3469,16 @@ abstract class PlatformInAppWebViewController extends PlatformInterface
   ///{@endtemplate}
   ///
   ///{@macro flutter_inappwebview_platform_interface.PlatformInAppWebViewController.setVisible.supported_platforms}
-  @SupportedPlatforms(platforms: [LinuxPlatform()])
+  @SupportedPlatforms(
+    platforms: [
+      LinuxPlatform(),
+      WindowsPlatform(
+        apiName: 'ICoreWebView2Controller.put_IsVisible',
+        apiUrl:
+            'https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controller#put_isvisible',
+      ),
+    ],
+  )
   Future<void> setVisible({required bool visible}) {
     throw UnimplementedError(
       '${PlatformInAppWebViewControllerMethod.setVisible.name} is not implemented on the current platform',

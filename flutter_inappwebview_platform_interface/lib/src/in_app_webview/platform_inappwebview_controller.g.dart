@@ -2405,6 +2405,7 @@ enum PlatformInAppWebViewControllerMethod {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Linux WPE WebKit
+  ///- Windows WebView2 ([Official API - ICoreWebView2Controller.put_IsVisible](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controller#put_isvisible))
   ///
   ///**Parameters - Officially Supported Platforms/Implementations**:
   ///- [visible]: all platforms
@@ -3661,7 +3662,10 @@ extension _PlatformInAppWebViewControllerMethodSupported
             [TargetPlatform.linux].contains(platform ?? defaultTargetPlatform);
       case PlatformInAppWebViewControllerMethod.setVisible:
         return ((kIsWeb && platform != null) || !kIsWeb) &&
-            [TargetPlatform.linux].contains(platform ?? defaultTargetPlatform);
+            [
+              TargetPlatform.linux,
+              TargetPlatform.windows,
+            ].contains(platform ?? defaultTargetPlatform);
       case PlatformInAppWebViewControllerMethod.setWebContentsDebuggingEnabled:
         return ((kIsWeb && platform != null) || !kIsWeb) &&
             [

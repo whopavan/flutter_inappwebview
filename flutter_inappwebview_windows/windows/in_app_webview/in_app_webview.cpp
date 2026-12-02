@@ -3497,6 +3497,15 @@ namespace flutter_inappwebview_plugin
     }
   }
 
+  // Unlike pause(), the page keeps running: a hidden WebView2 stops
+  // rendering and throttles its timers the way a background tab does.
+  void InAppWebView::setVisible(const bool& visible) const
+  {
+    if (webViewController) {
+      failedLog(webViewController->put_IsVisible(visible));
+    }
+  }
+
 
   void InAppWebView::getCertificate(const std::function<void(const std::optional<std::unique_ptr<SslCertificate>>)> completionHandler) const
   {

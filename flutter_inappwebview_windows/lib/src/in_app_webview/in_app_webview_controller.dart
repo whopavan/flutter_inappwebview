@@ -3402,6 +3402,13 @@ class WindowsInAppWebViewController extends PlatformInAppWebViewController
   }
 
   @override
+  Future<void> setVisible({required bool visible}) async {
+    Map<String, dynamic> args = <String, dynamic>{};
+    args.putIfAbsent('visible', () => visible);
+    await channel?.invokeMethod('setVisible', args);
+  }
+
+  @override
   Future<bool> isInterfaceSupported(WebViewInterface interface) async {
     Map<String, dynamic> args = <String, dynamic>{};
     args.putIfAbsent('interface', () => interface.toNativeValue());
